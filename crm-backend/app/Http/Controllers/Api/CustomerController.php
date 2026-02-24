@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CustomerResource;
+use App\Http\Resources\UserResource;
 use App\Models\Customer;
 use App\Models\User;
 use App\Models\KPI;
@@ -273,6 +274,57 @@ class CustomerController extends Controller
     }
 
     /**
+     * Get eligible sales for handover based on customer's category / daily_goal_type.
+     * Only administrators can view this list.
+     */
+    public function eligibleSales(Request $request, $customerId)
+    {
+        $actor = $request->user();
+        if (! $actor) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        if ($actor->role !== 'administrator') {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
+        $customer = Customer::findOrFail($customerId);
+
+        // Mapping category ke daily_goal_type_id.
+        // Tambahkan dukungan nama baru (Corporate, C&I) selain nama lama Web Inquiry.
+        $categoryToTypeMapping = [
+            'Pendidikan' => 1,
+            'Pemerintah' => 2,
+            'Web Inquiry Corporate' => 3,
+            'Web Inquiry CNI' => 4,
+            'Web Inquiry C&I' => 4,
+            'Corporate' => 3,
+            'C&I' => 4,
+        ];
+
+        $expectedTypeId = $categoryToTypeMapping[$customer->category] ?? null;
+
+        $salesQuery = User::where('role', 'sales');
+
+        // Jika kategori dikenal, filter hanya sales yang punya daily goals dengan daily_goal_type_id tersebut
+        if ($expectedTypeId !== null) {
+            $salesQuery->whereHas('dailyGoals', function($q) use ($expectedTypeId) {
+                $q->where('daily_goal_type_id', $expectedTypeId);
+            });
+        }
+
+        $sales = $salesQuery->get();
+
+        // Jika terjadi salah konfigurasi sehingga tidak ada satupun sales yang cocok,
+        // fallback ke semua sales agar admin tetap bisa memilih secara manual.
+        if ($expectedTypeId !== null && $sales->isEmpty()) {
+            $sales = User::where('role', 'sales')->get();
+        }
+
+        return response()->json(UserResource::collection($sales));
+    }
+
+    /**
      * Hand over a customer/prospect from one sales to another.
      * Only administrator can perform this action and target user must have role 'sales'.
      */
@@ -303,15 +355,35 @@ class CustomerController extends Controller
 
         $customer = Customer::findOrFail($customerId);
 
-        // Pastikan target user adalah sales aktif (ber-role sales)
-        $newUser = User::where('id', $data['new_user_id'])
-            ->where('role', 'sales')
-            ->first();
+        // Mapping category ke daily_goal_type_id (sinkron dengan eligibleSales)
+        $categoryToTypeMapping = [
+            'Pendidikan' => 1,
+            'Pemerintah' => 2,
+            'Web Inquiry Corporate' => 3,
+            'Web Inquiry CNI' => 4,
+            'Web Inquiry C&I' => 4,
+            'Corporate' => 3,
+            'C&I' => 4,
+        ];
+
+        $expectedTypeId = $categoryToTypeMapping[$customer->category] ?? null;
+
+        // Pastikan target user adalah sales aktif yang punya daily goals sesuai kategori (jika diketahui)
+        $newUserQuery = User::where('id', $data['new_user_id'])
+            ->where('role', 'sales');
+
+        if ($expectedTypeId !== null) {
+            $newUserQuery->whereHas('dailyGoals', function($q) use ($expectedTypeId) {
+                $q->where('daily_goal_type_id', $expectedTypeId);
+            });
+        }
+
+        $newUser = $newUserQuery->first();
 
         if (! $newUser) {
             return response()->json([
                 'status' => false,
-                'message' => 'User tujuan harus berperan sebagai sales yang aktif',
+                'message' => 'User tujuan harus berperan sebagai sales yang aktif dan sesuai kategori prospek',
             ], 422);
         }
 

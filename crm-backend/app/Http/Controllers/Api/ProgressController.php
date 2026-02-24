@@ -207,6 +207,37 @@ class ProgressController extends Controller
             return ['is_valid' => false, 'message' => 'Format tanggal tidak valid'];
         }
 
+        if ($inputType === 'number') {
+            if ($evidence === null || $evidence === '') {
+                return ['is_valid' => false, 'message' => 'Angka atau serial number wajib diisi'];
+            }
+
+            $desc = strtolower($dailyGoal->description ?? '');
+
+            // Khusus task yang berkaitan dengan serial number unit
+            if (strpos($desc, 'serial number') !== false || strpos($desc, 'sn') !== false) {
+                // Cari pola serial: kombinasi huruf+angka minimal 4 karakter,
+                // diizinkan berada di tengah kalimat (misal: "SERIAL NUMBER: XBMS0009C11 (6-2-2026)")
+                $serialPattern = '/(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{4,}/';
+
+                if (preg_match($serialPattern, $evidence, $matches)) {
+                    return ['is_valid' => true, 'message' => 'Serial number terdeteksi'];
+                }
+
+                return ['is_valid' => false, 'message' => 'Serial number tidak terdeteksi, mohon isi dengan benar'];
+            }
+
+            // Default: validasi angka umum (jumlah unit, durasi, dsb.) yang mungkin berada dalam kalimat
+            if (preg_match('/-?\d+(?:[.,]\d+)?/', $evidence, $matches)) {
+                $number = str_replace(',', '.', $matches[0]);
+                if (is_numeric($number)) {
+                    return ['is_valid' => true, 'message' => 'Angka valid'];
+                }
+            }
+
+            return ['is_valid' => false, 'message' => 'Format angka tidak valid'];
+        }
+
         if ($inputType === 'currency') {
             if (!$evidence) return ['is_valid' => false, 'message' => 'Nominal wajib diisi'];
             $evidenceLower = strtolower($evidence);
