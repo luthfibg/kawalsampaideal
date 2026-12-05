@@ -1,16 +1,32 @@
-# React + Vite
+# Frontend CRM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Antarmuka web Kawal Sampai DEAL menggunakan React 19, Vite, dan Tailwind CSS. Frontend berkomunikasi dengan backend Laravel melalui API.
 
-Currently, two official plugins are available:
+## Fitur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Login dan panel CRM untuk tim sales.
+- Pengelolaan sales, prospek/pelanggan, produk, KPI, dan pengaturan.
+- Pemantauan laporan dan progres tindak lanjut.
+- Menu produk dan KPI dibatasi untuk pengguna administrator.
+- Konfigurasi proyek Tauri tersedia untuk menjalankan aplikasi desktop.
 
-## React Compiler
+## Menjalankan lokal
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Persyaratan: Node.js dan npm. Jalankan dari direktori `frontend`:
 
-## Expanding the ESLint configuration
+```powershell
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Vite berjalan di `http://localhost:5173`. Alamat API diatur melalui `VITE_API_URL` dalam `.env.development`; nilai bawaan lokal adalah `http://localhost:8000/api`. Pastikan backend berjalan dan akun pengguna sudah tersedia untuk login.
+
+## Perintah
+
+```powershell
+npm run build
+npm run preview
+npm run lint
+```
+
+Untuk mode desktop Tauri, gunakan `npm run tauri -- dev` (memerlukan toolchain Rust dan dependensi sistem Tauri). Konfigurasi desktop berada di `src-tauri/tauri.conf.json`.
