@@ -3,51 +3,39 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext'; // ← TAMBAHKAN INI
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
 
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false); // ← Tambahan untuk UX
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { login } = useAuth(); // ← TAMBAHKAN INI
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(''); // Reset error
-    setIsLoading(true); // ← Tambahan
-
-    console.log('🔐 Attempting login with:', formData);
-    console.log('🌐 API URL:', api.defaults.baseURL);
+    setError('');
+    setIsLoading(true);
 
     try {
       const response = await api.post('/login', formData);
-      console.log('✅ Login successful:', response.data);
-
-      // ← PERBAIKAN: Gunakan fungsi login dari context
       login(response.data.user, response.data.token);
-
-      // Arahkan ke dashboard
       navigate('/panel');
     } catch (err) {
-      console.error('❌ Login error:', err);
-      console.error('❌ Error response:', err.response);
-      console.error('❌ Error status:', err.response?.status);
-      console.error('❌ Error data:', err.response?.data);
-
-      // ← PERBAIKAN: Error handling yang lebih baik
       if (err.response?.data?.message) {
         setError(err.response.data.message);
       } else if (err.response?.data?.errors?.email) {
         setError(err.response.data.errors.email[0]);
       } else if (err.response?.data?.errors?.password) {
         setError(err.response.data.errors.password[0]);
+      } else if (!err.response) {
+        setError('Unable to connect to the server. Check that the backend is running and the API URL is correct.');
       } else {
-        setError('Invalid email or password');
+        setError('Login failed. Please try again.');
       }
     } finally {
-      setIsLoading(false); // ← Tambahan
+      setIsLoading(false);
     }
   };
 
@@ -77,11 +65,11 @@ const Login = () => {
               type="email"
               name="email"
               required
-              value={formData.email} // ← TAMBAHKAN value
+              value={formData.email}
               className="w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
               placeholder="name@example.com"
               onChange={handleChange}
-              disabled={isLoading} // ← TAMBAHKAN
+              disabled={isLoading}
             />
           </div>
 
@@ -96,11 +84,11 @@ const Login = () => {
               type="password"
               name="password"
               required
-              value={formData.password} // ← TAMBAHKAN value
+              value={formData.password}
               className="w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
               placeholder="••••••••"
               onChange={handleChange}
-              disabled={isLoading} // ← TAMBAHKAN
+              disabled={isLoading}
             />
           </div>
 
@@ -117,10 +105,10 @@ const Login = () => {
 
           <button
             type="submit"
-            disabled={isLoading} // ← TAMBAHKAN
+            disabled={isLoading}
             className="w-full bg-[#0A4C8F] hover:bg-indigo-700 text-[#F8BF0B] font-semibold py-2.5 rounded-lg transition-colors duration-200 shadow-md shadow-indigo-100 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? 'Signing In...' : 'Sign In'} {/* ← TAMBAHKAN */}
+            {isLoading ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
 
