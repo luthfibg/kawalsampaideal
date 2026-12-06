@@ -91,7 +91,7 @@ const HistoryWorkspace = () => {
                 <tr key={sale.id} className="group hover:bg-slate-50/80 dark:hover:bg-slate-700/50 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[10px]">
+                        <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[11px]">
                             {sale.pic ? sale.pic.charAt(0) : '?'}
                         </div>
                         <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{sale.pic}</span>

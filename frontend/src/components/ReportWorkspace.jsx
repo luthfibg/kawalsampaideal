@@ -165,7 +165,7 @@ const ReportWorkspace = ({ user }) => {
                   <BarChart3 className="w-6 h-6 text-indigo-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Laporan Progress Sales</h2>
+                  <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100">Laporan Progress Sales</h2>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Generate dan export laporan progress prospek</p>
                 </div>
               </div>
@@ -214,7 +214,7 @@ const ReportWorkspace = ({ user }) => {
                     Bulanan
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500">
                   {range === 'daily' 
                     ? 'Berdasarkan pengisian daily goals pada hari tersebut' 
                     : 'Berdasarkan perubahan status dalam bulan tersebut'}
@@ -363,40 +363,40 @@ const ReportWorkspace = ({ user }) => {
                 <table className="w-full text-left border-collapse">
                   <thead className="bg-slate-50 dark:bg-slate-700 border-b border-slate-200 dark:border-slate-700">
                     <tr>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-12">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-12">
                         No
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-24">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-24">
                         Sales
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-36">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-36">
                         Pelanggan
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-56">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-56">
                         Produk
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
                         Status
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
                         Keterangan Status
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-80">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-80">
                         Kesimpulan
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">
                         Harga Penawaran
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-24">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-24">
                         Harga Deal
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-36">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-36">
                         Jadwal Kunjungan Presales
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32">
                         Garansi Unit/Barang
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32">
                         Serial Number Unit/Barang
                       </th>
                     </tr>

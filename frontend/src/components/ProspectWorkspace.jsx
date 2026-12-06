@@ -130,7 +130,7 @@ const ProspectWorkspace = () => {
               <HugeiconsIcon icon={WorkflowSquare01Icon} className="w-6 h-6 text-orange-600" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 truncate">
+              <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 truncate">
                 {view === 'pipeline' ? 'Prospect Pipeline' : view === 'customer' ? 'Customer Database' : 'Sales History'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">

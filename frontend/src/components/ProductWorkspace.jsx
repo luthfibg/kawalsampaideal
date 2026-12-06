@@ -125,7 +125,7 @@ const ProductWorkspace = ({ user }) => {
                   <HugeiconsIcon icon={PackageIcon} className="w-6 h-6 text-indigo-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">Manajemen Produk</h2>
+                  <h2 className="text-lg font-bold text-slate-800">Manajemen Produk</h2>
                   <p className="text-sm text-slate-500 mt-0.5">Kelola daftar produk yang ditawarkan</p>
                 </div>
               </div>
@@ -133,15 +133,15 @@ const ProductWorkspace = ({ user }) => {
                 {/* Statistics */}
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 rounded-lg border border-slate-200">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Total</span>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase">Total</span>
                     <span className="text-sm font-black text-slate-700">{stats.total}</span>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1.5 bg-green-50 rounded-lg border border-green-200">
-                    <span className="text-[10px] font-bold text-green-600 uppercase">Aktif</span>
+                    <span className="text-[11px] font-bold text-green-600 uppercase">Aktif</span>
                     <span className="text-sm font-black text-green-700">{stats.active}</span>
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200">
-                    <span className="text-[10px] font-bold text-slate-500 uppercase">Nonaktif</span>
+                    <span className="text-[11px] font-bold text-slate-500 uppercase">Nonaktif</span>
                     <span className="text-sm font-black text-slate-600">{stats.inactive}</span>
                   </div>
                 </div>
@@ -208,23 +208,23 @@ const ProductWorkspace = ({ user }) => {
                 <table className="w-full text-left border-collapse">
                   <thead className="bg-slate-50 border-b border-slate-200">
                     <tr>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide w-16">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide w-16">
                         No
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide">
                         Nama Produk
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide w-36">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide w-36">
                         Harga Default
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide">
                         Spesifikasi
                       </th>
-                      <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide w-28 text-center">
+                      <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide w-28 text-center">
                         Status
                       </th>
                       {isAdmin && (
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-wide w-32 text-right">
+                        <th className="px-4 py-3 text-[11px] font-black text-slate-500 uppercase tracking-wide w-32 text-right">
                           Actions
                         </th>
                       )}

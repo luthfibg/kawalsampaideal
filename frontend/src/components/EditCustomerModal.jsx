@@ -299,7 +299,7 @@ useEffect(() => {
               <div className="p-4 border border-slate-200 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 text-center">
                 <HugeiconsIcon icon={PackageIcon} className="w-6 h-6 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
                 <p className="text-xs text-slate-500 dark:text-slate-400">Tidak ada produk aktif</p>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">Tambahkan produk di halaman Produk</p>
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Tambahkan produk di halaman Produk</p>
               </div>
             ) : (
               <div className="max-h-40 overflow-y-auto border border-slate-200 dark:border-slate-600 rounded-xl p-2 space-y-1 dark:bg-slate-700">

@@ -88,7 +88,7 @@ const SettingWorkspace = ({ role = 'administrator' }) => {
                 <HugeiconsIcon icon={Settings02Icon} className="w-6 h-6 text-slate-600 dark:text-slate-300" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Workspace Settings</h1>
+                <h1 className="text-lg font-bold text-slate-800 dark:text-slate-100">Workspace Settings</h1>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Kelola preferensi personal dan konfigurasi workspace Anda.
                 </p>

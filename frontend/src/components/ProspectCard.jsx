@@ -278,13 +278,13 @@ const ProspectCard = ({ data, onDetailsClick }) => {
         </p>
 
         <div className="flex items-center gap-1.5 mb-2 flex-wrap">
-          <span className={`px-2 py-0.5 text-[10px] font-semibold rounded border ${getCategoryStyles(customer?.category)}`}>
+          <span className={`px-2 py-0.5 text-[11px] font-semibold rounded border ${getCategoryStyles(customer?.category)}`}>
             {customer?.category || 'General'}
           </span>
 
           {/* Show display_name if available, otherwise show sub_category */}
           {(customer?.display_name || customer?.sub_category) && (
-            <span className="px-2 py-0.5 text-[10px] font-semibold rounded border bg-slate-50 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+            <span className="px-2 py-0.5 text-[11px] font-semibold rounded border bg-slate-50 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
               {customer.display_name || customer.sub_category}
             </span>
           )}
@@ -299,7 +299,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
             {formatPoints(totalEarnedPoints)}
           </span>
         </div>
-        <span className="text-[10px] text-slate-400">
+        <span className="text-[11px] text-slate-400">
           / {formatPoints(maxPossiblePoints)}
         </span>
       </div>
@@ -326,7 +326,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
           <span>{statusTimeText}</span>
           {showStatusTooltip && (
             <div
-              className="absolute z-50 top-full mt-1 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] px-2 py-1.5 rounded shadow-lg border border-slate-200 dark:border-slate-600 max-w-xs wrap-break-words whitespace-pre-line min-w-32"
+              className="absolute z-50 top-full mt-1 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] px-2 py-1.5 rounded shadow-lg border border-slate-200 dark:border-slate-600 max-w-xs wrap-break-words whitespace-pre-line min-w-32"
               style={statusTooltipPos}
             >
               {getStatusTooltipText()}
@@ -352,7 +352,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
         <span>{lastFUText ? getFUDisplayText(lastFUText) : 'Belum FU'}</span>
         {showFUTooltip && (
           <div
-            className="absolute z-50 top-full mt-1 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] px-2 py-1.5 rounded shadow-lg border border-slate-200 dark:border-slate-600 max-w-xs wrap-break-words whitespace-pre-line min-w-32"
+            className="absolute z-50 top-full mt-1 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] px-2 py-1.5 rounded shadow-lg border border-slate-200 dark:border-slate-600 max-w-xs wrap-break-words whitespace-pre-line min-w-32"
             style={fuTooltipPos}
           >
             {getFUTooltipText()}
@@ -369,7 +369,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
       >
         <div className="flex justify-between items-start mb-1.5">
           <div className="flex flex-col flex-1 min-w-0 pr-2">
-            <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide mb-0.5">
+            <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide mb-0.5">
               Current Stage
             </span>
             <span className="text-xs font-medium text-indigo-700 dark:text-indigo-300 leading-tight line-clamp-2">
@@ -380,7 +380,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
             <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 block leading-none">
               {Math.round(currentKPI.percent)}%
             </span>
-            <span className="text-[10px] text-indigo-500 dark:text-indigo-400 font-medium mt-0.5 block">
+            <span className="text-[11px] text-indigo-500 dark:text-indigo-400 font-medium mt-0.5 block">
               {formatPoints(currentPoints)}/{currentKPI.kpi_weight} pts
             </span>
           </div>
@@ -391,7 +391,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
             style={{ width: `${currentKPI.percent}%` }} 
           />
         </div>
-        <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium">
+        <div className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">
           {currentKPI.completed_count}/{currentKPI.assigned_count} tasks selesai
         </div>
       </div>
@@ -408,7 +408,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
             <HugeiconsIcon icon={PackageIcon} size={12} className="text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="flex-1 min-w-0">
-            <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide block">
+            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide block">
               Produk
             </span>
             <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 leading-tight line-clamp-2 block relative">
@@ -426,7 +426,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
           <span className="text-sm font-bold text-emerald-600 block">
             {customer?.products?.length || 0}
           </span>
-          <span className="text-[10px] text-emerald-500 font-medium">
+          <span className="text-[11px] text-emerald-500 font-medium">
             {customer?.products?.length === 1 ? 'Produk' : 'Produk'}
           </span>
         </div>
@@ -436,7 +436,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
     {/* PREVIOUS KPI Stages */}
     {previousKPIs.length > 0 && (
       <div className="space-y-1.5 mb-3">
-        <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide block mb-1">
+        <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block mb-1">
           Previous Stages
         </span>
         {previousKPIs.map((kpiItem) => {
@@ -458,7 +458,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
                 }`}>
                   {Math.round(kpiItem.percent)}%
                 </span>
-                <span className="text-[10px] text-slate-400 font-normal">
+                <span className="text-[11px] text-slate-400 font-normal">
                   ({formatPoints(earnedPoints)})
                 </span>
               </div>
@@ -488,7 +488,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
             {isHandoverOpen && (
               <div className="absolute right-0 bottom-7 z-40 w-52 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md shadow-lg p-2">
                 <div className="mb-1">
-                  <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+                  <span className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
                     Hand Over ke Sales
                   </span>
                 </div>
@@ -507,7 +507,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
                 <div className="flex justify-end gap-1">
                   <button
                     type="button"
-                    className="px-2 py-0.5 text-[10px] rounded border border-slate-200 dark:border-slate-600 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700"
+                    className="px-2 py-0.5 text-[11px] rounded border border-slate-200 dark:border-slate-600 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700"
                     onClick={() => {
                       setIsHandoverOpen(false);
                       setSelectedSalesId('');
@@ -517,7 +517,7 @@ const ProspectCard = ({ data, onDetailsClick }) => {
                   </button>
                   <button
                     type="button"
-                    className="px-2 py-0.5 text-[10px] rounded bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="px-2 py-0.5 text-[11px] rounded bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 disabled:cursor-not-allowed"
                     onClick={handleConfirmHandover}
                     disabled={isHandoverLoading}
                   >
