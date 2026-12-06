@@ -51,7 +51,7 @@ const EnterpriseCoreMetrics = ({ data }) => {
         <div>
           <h3 className="text-[12px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.2em]">Performa Cabang</h3>
         </div>
-        <div className="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-full text-[10px] font-extrabold border border-indigo-100 dark:border-indigo-800 shadow-sm">
+        <div className="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-full text-[11px] font-extrabold border border-indigo-100 dark:border-indigo-800 shadow-sm">
           AVG KPI: {avgKpiScore}
         </div>
       </div>
@@ -59,18 +59,18 @@ const EnterpriseCoreMetrics = ({ data }) => {
       {/* Prospect Grid */}
       <div className="grid grid-cols-3 gap-2 mb-6">
         <div className="bg-slate-50 dark:bg-slate-700 p-2.5 rounded-xl border border-slate-100 dark:border-slate-600">
-          <p className="text-[8px] uppercase text-slate-500 dark:text-slate-400 font-bold tracking-wider">Warm</p>
+          <p className="text-[11px] uppercase text-slate-500 dark:text-slate-400 font-bold tracking-wider">Warm</p>
           <p className="text-lg font-black text-blue-600 dark:text-blue-400">{warm}</p>
         </div>
         <div className="bg-orange-50/50 dark:bg-orange-900/20 p-2.5 rounded-xl border border-orange-100 dark:border-orange-800">
-          <p className="text-[8px] uppercase text-orange-600 dark:text-orange-400 font-bold tracking-wider">Hot</p>
+          <p className="text-[11px] uppercase text-orange-600 dark:text-orange-400 font-bold tracking-wider">Hot</p>
           <div className="flex items-center gap-1">
             <p className="text-lg font-black text-orange-600 dark:text-orange-400">{hot}</p>
             <HugeiconsIcon icon={FireIcon} size={12} className="text-orange-500 dark:text-orange-400 animate-pulse" variant="solid" />
           </div>
         </div>
         <div className="bg-emerald-50 dark:bg-emerald-900/20 p-2.5 rounded-xl border border-emerald-100 dark:border-emerald-800">
-          <p className="text-[8px] uppercase text-emerald-700 dark:text-emerald-400 font-bold tracking-wider">Closed</p>
+          <p className="text-[11px] uppercase text-emerald-700 dark:text-emerald-400 font-bold tracking-wider">Closed</p>
           <p className="text-lg font-black text-emerald-600 dark:text-emerald-400">{closed}</p>
         </div>
       </div>
@@ -79,11 +79,11 @@ const EnterpriseCoreMetrics = ({ data }) => {
       <div className="space-y-3 bg-slate-50/50 dark:bg-slate-700/30 p-4 rounded-xl border border-slate-100 dark:border-slate-600">
         <div className="flex justify-between items-end">
           <div>
-            <p className="text-[9px] mb-1 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-tight">Pencapaian Target Tahunan</p>
+            <p className="text-[11px] mb-1 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-tight">Pencapaian Target Tahunan</p>
             <p className="text-base font-black text-slate-900 dark:text-slate-100 leading-tight">{formatIDR(totalRevenue)}</p>
           </div>
           <div className="text-right">
-            <span className="text-[10px] font-black px-2 py-0.5 bg-indigo-600 text-white rounded-md shadow-sm">
+            <span className="text-[11px] font-black px-2 py-0.5 bg-indigo-600 text-white rounded-md shadow-sm">
               {revenueProgress.toFixed(1)}%
             </span>
           </div>
@@ -100,11 +100,11 @@ const EnterpriseCoreMetrics = ({ data }) => {
         <div className="flex justify-between items-center pt-1">
           <div className="flex items-center gap-1.5">
             <HugeiconsIcon icon={ChartLineData01Icon} size={14} className="text-slate-400 dark:text-slate-500" />
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Pipelines: <b className="text-slate-900 dark:text-slate-100">{totalPipes}</b></span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">Pipelines: <b className="text-slate-900 dark:text-slate-100">{totalPipes}</b></span>
           </div>
           <div className="flex items-center gap-1">
              <HugeiconsIcon icon={Target02Icon} size={12} className="text-slate-400 dark:text-slate-500" />
-             <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Target Tahunan: {formatIDR(totalTarget)}</span>
+             <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">Target Tahunan: {formatIDR(totalTarget)}</span>
           </div>
         </div>
       </div>

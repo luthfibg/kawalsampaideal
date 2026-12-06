@@ -330,7 +330,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
               className={`w-full p-2 text-sm border rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 outline-none placeholder-slate-400 dark:placeholder-slate-500 ${dateColorClass}`}
             />
             {datePhrase && (
-              <p className={`text-[10px] ${dateTextClass} font-medium flex items-center gap-1`}>
+              <p className={`text-[11px] ${dateTextClass} font-medium flex items-center gap-1`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${datePhrase.status === 'success' ? 'bg-emerald-500' : 'bg-red-500'}`}></span>
                 Detected: {datePhrase.message}
               </p>
@@ -370,7 +370,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
               className={`w-full p-2 text-sm border rounded-lg focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 outline-none placeholder-slate-400 dark:placeholder-slate-500 ${currencyColorClass}`}
             />
             {currencyPhrase && (
-              <p className={`text-[10px] ${currencyTextClass} font-medium flex items-center gap-1`}>
+              <p className={`text-[11px] ${currencyTextClass} font-medium flex items-center gap-1`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${currencyPhrase.status === 'success' ? 'bg-emerald-500' : 'bg-red-500'}`}></span>
                 Detected: {currencyPhrase.message}
               </p>
@@ -422,7 +422,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
             <HugeiconsIcon icon={CheckmarkCircle02Icon} size={16} className="text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
             <div className="flex-1">
               <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1">✓ Terverifikasi Sistem</p>
-              <p className="text-[10px] text-emerald-600 dark:text-emerald-300">Sudah diselesaikan sebelumnya</p>
+              <p className="text-[11px] text-emerald-600 dark:text-emerald-300">Sudah diselesaikan sebelumnya</p>
             </div>
           </div>
           {task.user_input && (
@@ -433,7 +433,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
                   <button
                     onClick={() => handleRevertTask(task)}
                     disabled={submitting === task.id}
-                    className="flex items-center gap-1 px-2 py-1 bg-amber-100 dark:bg-amber-900/40 hover:bg-amber-200 dark:hover:bg-amber-800 disabled:bg-slate-200 dark:disabled:bg-slate-700 text-amber-700 dark:text-amber-400 disabled:text-slate-400 dark:disabled:text-slate-500 rounded text-[10px] font-bold"
+                    className="flex items-center gap-1 px-2 py-1 bg-amber-100 dark:bg-amber-900/40 hover:bg-amber-200 dark:hover:bg-amber-800 disabled:bg-slate-200 dark:disabled:bg-slate-700 text-amber-700 dark:text-amber-400 disabled:text-slate-400 dark:disabled:text-slate-500 rounded text-[11px] font-bold"
                   >
                     <HugeiconsIcon icon={Undo02Icon} size={12} />
                     Revert
@@ -470,7 +470,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
             <HugeiconsIcon icon={Cancel02Icon} size={16} className="text-red-600 dark:text-red-400 mt-0.5 shrink-0" />
             <div className="flex-1">
               <p className="text-xs font-bold text-red-700 dark:text-red-300 mb-1">✗ Ditolak Sistem</p>
-              <p className="text-[10px] text-red-600 dark:text-red-300">Misi ini perlu diperbaiki</p>
+              <p className="text-[11px] text-red-600 dark:text-red-300">Misi ini perlu diperbaiki</p>
             </div>
           </div>
           {task.user_input && (
@@ -511,7 +511,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
             <HugeiconsIcon icon={Cancel02Icon} size={16} className="text-red-600 dark:text-red-400 mt-0.5 shrink-0" />
             <div className="flex-1">
               <p className="text-xs font-bold text-red-700 dark:text-red-300 mb-1">✗ Tidak Memenuhi Syarat</p>
-              <p className="text-[10px] text-red-600 dark:text-red-300">{result.message}</p>
+              <p className="text-[11px] text-red-600 dark:text-red-300">{result.message}</p>
             </div>
           </div>
           {result.input && (
@@ -543,7 +543,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
             <HugeiconsIcon icon={CheckmarkCircle02Icon} size={16} className="text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
             <div className="flex-1">
               <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1">✓ Terverifikasi Sistem</p>
-              <p className="text-[10px] text-emerald-600 dark:text-emerald-300">{result.message}</p>
+              <p className="text-[11px] text-emerald-600 dark:text-emerald-300">{result.message}</p>
             </div>
           </div>
           {result.input && (
@@ -588,7 +588,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
         <div className="p-6 border-b border-slate-100 dark:border-slate-700 dark:bg-slate-800/50">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <span className="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 text-[10px] font-black px-2 py-0.5 rounded mb-1 inline-block uppercase tracking-tighter">
+              <span className="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 text-[11px] font-black px-2 py-0.5 rounded mb-1 inline-block uppercase tracking-tighter">
                 {kpi?.code}
               </span>
               <h3 className="text-lg font-black text-slate-800 dark:text-slate-100">{customer?.pic}</h3>
@@ -600,7 +600,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
           </div>
 
           <div className="space-y-1">
-            <div className="flex justify-between text-[10px] font-bold uppercase tracking-wider">
+            <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider">
               <span className="text-slate-400 dark:text-slate-500">KPI Progress</span>
               <span className={Math.round(stats?.percent || 0) === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}>
                 {Math.round(stats?.percent || 0)}%
@@ -622,7 +622,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
               <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tight">Daily Missions</span>
             </div>
             {(approvedCount > 0 || rejectedCount > 0) && (
-              <div className="flex gap-2 text-[10px] font-bold">
+              <div className="flex gap-2 text-[11px] font-bold">
                 {approvedCount > 0 && <span className="text-emerald-600 dark:text-emerald-400">✓ {approvedCount}</span>}
                 {rejectedCount > 0 && <span className="text-red-600 dark:text-red-400">✗ {rejectedCount}</span>}
                 <span className="text-slate-400 dark:text-slate-500">/ {totalTasks}</span>
@@ -652,7 +652,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
                   <div className={`mt-1 shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
                     isCompleted ? 'bg-emerald-500 text-white' : isRejected ? 'bg-red-500 text-white' : 'bg-slate-100 text-slate-400'
                   }`}>
-                    {isCompleted ? <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} /> : isRejected ? <HugeiconsIcon icon={Cancel02Icon} size={14} /> : <span className="text-[10px] font-bold">{index + 1}</span>}
+                    {isCompleted ? <HugeiconsIcon icon={CheckmarkCircle02Icon} size={14} /> : isRejected ? <HugeiconsIcon icon={Cancel02Icon} size={14} /> : <span className="text-[11px] font-bold">{index + 1}</span>}
                   </div>
 
                   <div className="flex-1 min-w-0">
@@ -661,7 +661,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
                     }`}>
                       {task.description}
                     </p>
-                    <span className="inline-block text-[10px] font-bold text-slate-400 uppercase px-2 py-0.5 bg-slate-100 rounded">
+                    <span className="inline-block text-[11px] font-bold text-slate-400 uppercase px-2 py-0.5 bg-slate-100 rounded">
                       {task.input_type}
                     </span>
                     {renderTaskContent(task)}
@@ -701,7 +701,7 @@ const TaskChecklistModal = ({ isOpen, onClose, prospect, onSuccess }) => {
               <p className="text-xs font-bold text-amber-900 dark:text-amber-400 mb-1">⚠️ Terdapat {rejectedCount} misi yang ditolak</p>
             </div>
           )}
-          <p className="text-[10px] text-center text-slate-400 dark:text-slate-500 font-medium">
+          <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 font-medium">
             {summaryRequired
               ? (isAdmin ? '⚡ Kesimpulan wajib diisi oleh sales terkait' : '⚡ Wajib mengisi Kesimpulan')
               : 'Sistem Verifikasi Otomatis'}

@@ -159,7 +159,7 @@ const CustomerTable = () => {
                 <tr key={item.id} className="group hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-[10px]">
+                        <div className="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-[11px]">
                             {item.name ? item.name.charAt(0) : '?'}
                         </div>
                         <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{item.name}</span>

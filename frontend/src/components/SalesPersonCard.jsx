@@ -18,7 +18,7 @@ const PipelineRow = ({ pic, title, company, stage, date }) => {
     <div className="group flex items-center justify-between py-2 border-b border-slate-50 dark:border-slate-700 last:border-0 hover:bg-slate-50/50 dark:hover:bg-slate-700/30 transition-colors px-2">
       <div className="flex flex-col min-w-0">
         <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate leading-tight">{pic}</span>
-        <span className="text-[9px] text-slate-500 dark:text-slate-400 truncate leading-tight">{title} • {company}</span>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate leading-tight">{title} • {company}</span>
       </div>
 
       <div className="flex items-center gap-1 relative group/tooltip">
@@ -35,7 +35,7 @@ const PipelineRow = ({ pic, title, company, stage, date }) => {
         ))}
         
         <div className="absolute bottom-full right-0 mb-2 hidden group-hover/tooltip:block z-50">
-          <div className="bg-slate-900 dark:bg-slate-700 text-white text-[9px] py-1 px-2 rounded shadow-xl whitespace-nowrap">
+          <div className="bg-slate-900 dark:bg-slate-700 text-white text-[11px] py-1 px-2 rounded shadow-xl whitespace-nowrap">
             Last Checkpoint: {date}
           </div>
         </div>
@@ -102,7 +102,7 @@ const SalesPersonCard = ({
           </div>
           <div className="min-w-0">
             <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">{name}</h3>
-            <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium truncate">{summary}</p>
+            <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium truncate">{summary}</p>
           </div>
         </div>
 
@@ -127,10 +127,10 @@ const SalesPersonCard = ({
         <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all duration-500 ${level.container}`}>
           <div className={`w-1.5 h-1.5 rounded-full ${level.dot}`} />
           <div className="flex flex-col leading-none">
-            <span className={`text-[9px] font-black uppercase tracking-wider ${level.text}`}>
+            <span className={`text-[11px] font-black uppercase tracking-wider ${level.text}`}>
               {level.label}
             </span>
-            <span className={`text-[8px] font-bold opacity-80 ${level.text}`}>
+            <span className={`text-[11px] font-bold opacity-80 ${level.text}`}>
               {safeScore} pts
             </span>
           </div>
@@ -150,7 +150,7 @@ const SalesPersonCard = ({
       </div>
 
       <div className="px-3 py-2 bg-slate-50/50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center">
-        <span className="text-[9px] font-bold text-slate-400 dark:text-slate-300 uppercase">Performance Index</span>
+        <span className="text-[11px] font-bold text-slate-400 dark:text-slate-300 uppercase">Performance Index</span>
         <div className="flex gap-0.5">
           {[...Array(5)].map((_, i) => (
             <div 

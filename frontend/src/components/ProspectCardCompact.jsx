@@ -165,7 +165,7 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
           <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
             {customer?.pic || 'Unnamed PIC'}
           </h4>
-          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
             {customer?.institution || 'No institution'}
             {isAdmin && salesName && (
               <>
@@ -180,10 +180,10 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
             className="flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 mb-0.5 cursor-pointer hover:bg-amber-100 dark:hover:bg-amber-900/40 hover:border-amber-300 dark:hover:border-amber-600 transition-colors"
             onClick={() => onDetailsClick?.(data)}
           >
-            <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400">
+            <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400">
               {formatPoints(totalEarnedPoints)}
             </span>
-            <span className="text-[9px] text-amber-600 dark:text-amber-500">/{formatPoints(maxPossiblePoints)}</span>
+            <span className="text-[11px] text-amber-600 dark:text-amber-500">/{formatPoints(maxPossiblePoints)}</span>
           </div>
           {/* Product Icon Button */}
           <button
@@ -198,11 +198,11 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
 
       {/* CATEGORY BADGE */}
       <div className="flex gap-1.5">
-        <span className={`px-1.5 py-0.5 text-[9px] font-semibold rounded border ${getCategoryStyles(customer?.category)}`}>
+        <span className={`px-1.5 py-0.5 text-[11px] font-semibold rounded border ${getCategoryStyles(customer?.category)}`}>
           {customer?.category || 'General'}
         </span>
         {(customer?.display_name || customer?.sub_category) && (
-          <span className="px-1.5 py-0.5 text-[9px] font-semibold rounded border bg-slate-50 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-100 dark:border-slate-600 truncate">
+          <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded border bg-slate-50 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-100 dark:border-slate-600 truncate">
             {customer.display_name || customer.sub_category}
           </span>
         )}
@@ -235,7 +235,7 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
               {isHandoverOpen && (
                 <div className="absolute left-0 bottom-7 z-40 w-52 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md shadow-lg p-2">
                   <div className="mb-1">
-                    <span className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+                    <span className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
                       Hand Over ke Sales
                     </span>
                   </div>
@@ -254,7 +254,7 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
                   <div className="flex justify-end gap-1">
                     <button
                       type="button"
-                      className="px-2 py-0.5 text-[10px] rounded border border-slate-200 dark:border-slate-600 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700"
+                      className="px-2 py-0.5 text-[11px] rounded border border-slate-200 dark:border-slate-600 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700"
                       onClick={() => {
                         setIsHandoverOpen(false);
                         setSelectedSalesId('');
@@ -264,7 +264,7 @@ const ProspectCardCompact = ({ data, onDetailsClick }) => {
                     </button>
                     <button
                       type="button"
-                      className="px-2 py-0.5 text-[10px] rounded bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="px-2 py-0.5 text-[11px] rounded bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-60 disabled:cursor-not-allowed"
                       onClick={handleConfirmHandover}
                       disabled={isHandoverLoading}
                     >

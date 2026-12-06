@@ -25,7 +25,7 @@ const getHeatmapOptions = (isDarkMode) => ({
     categories: ['Visit 1', 'Visit 2', 'Visit 3', 'Closing', 'Repeat', 'Achieve', 'Sosmed', 'Activity', ['DB', 'Progress'], 'Email'],
     labels: {
       style: { 
-        fontSize: '10px', 
+        fontSize: '11px', 
         fontWeight: 600,
         colors: isDarkMode ? '#94a3b8' : '#64748b'
       },
@@ -36,9 +36,14 @@ const getHeatmapOptions = (isDarkMode) => ({
   yaxis: {
     labels: {
       style: {
+        fontSize: '11px',
         colors: isDarkMode ? '#94a3b8' : '#64748b'
       }
     }
+  },
+  legend: {
+    fontSize: '12px',
+    itemMargin: { horizontal: 8 }
   },
   plotOptions: {
     heatmap: {
@@ -281,8 +286,8 @@ export default function SalesWorkspace() {
               <div className="lg:col-span-8 bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
                 <div className="flex justify-between items-center mb-4">
                   <div>
-                    <h2 className="text-md font-bold text-slate-800 dark:text-slate-100">Monitoring Sales KPI</h2>
-                    <p className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-tighter">Berdasarkan 10 KPI</p>
+                    <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">Monitoring Sales KPI</h2>
+                    <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-tighter">Berdasarkan 10 KPI</p>
                   </div>
                   <HugeiconsIcon icon={InformationCircleIcon} size={18} className="text-slate-300 dark:text-slate-600" />
                 </div>
