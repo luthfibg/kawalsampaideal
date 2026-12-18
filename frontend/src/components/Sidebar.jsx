@@ -34,7 +34,7 @@ const Sidebar = ({ isOpen, setIsOpen, activeTab, setActiveTab }) => {
         {/* Logo Section */}
         <div className="h-14 flex items-center px-4 border-b border-slate-50 dark:border-slate-700">
           <img
-            src="/logo/KSD2.png"
+            src="/logo/KSD32.png"
             alt="Kawal Sampai DEAL"
             className="w-8 h-8 rounded-lg object-contain shrink-0"
           />
